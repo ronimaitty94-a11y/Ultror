@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON - AI Assistant</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#020617;color:white;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+.top{width:100%;max-width:800px;display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.logo{font-size:28px;font-weight:900;letter-spacing:3px;color:#38bdf8}
+.logo span{color:#f43f5e}
+.status{font-size:12px;background:#0f172a;border:1px solid #1e293b;padding:6px 12px;border-radius:20px;color:#4ade80}
+.hero{text-align:center;margin:30px 0 10px}
+.circle{width:150px;height:150px;border-radius:50%;margin:0 auto 20px;background:radial-gradient(circle,#38bdf8 0%,#0ea5e9 30%,#020617 70%);display:flex;align-items:center;justify-content:center;font-size:50px;box-shadow:0 0 60px #38bdf8;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+h1{font-size:36px;letter-spacing:4px}
+h1 span{color:#38bdf8}
+p{color:#94a3b8;margin-top:8px}
+#chat{width:100%;max-width:800px;background:#0f172a;border:1px solid #1e293b;border-radius:16px;height:380px;overflow-y:auto;padding:16px;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.msg{padding:10px 14px;border-radius:12px;max-width:85%;line-height:1.5;font-size:15px}
+.user{background:#2563eb;align-self:flex-end}
+.bot{background:#1e293b;align-self:flex-start;border:1px solid #334155}
+.input-row{width:100%;max-width:800px;display:flex;gap:10px}
+input{flex:1;padding:14px;border-radius:12px;border:1px solid #334155;background:#0f172a;color:white;outline:none;font-size:15px}
+button{padding:14px 20px;border:none;border-radius:12px;background:#0284c7;color:white;font-weight:700;cursor:pointer}
+.quick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.quick button{background:#1e293b;border:1px solid #334155;padding:8px 14px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="top"><div class="logo">ULT<span>RON</span></div><div class="status">● ONLINE</div></div>
+<div class="hero"><div class="circle">🤖</div><h1>HELLO, I AM <span>ULTRON</span></h1><p>Your Personal AI Assistant - Ask Me Anything</p></div>
+<div id="chat"><div class="msg bot">Hello Boss! I am ULTRON. Ami tomar jonno ready. Ki korte pari? 👇<br><br>Try: "hi" / "tomar naam ki" / "time koto" / "joke bolo"</div></div>
+<div class="input-row"><input id="inp" placeholder="ULTRON ke kichu jigges koro..."><button onclick="send()">SEND ➤</button></div>
+<div class="quick"><button onclick="ask('Hi')">👋 Hi</button><button onclick="ask('Tomar naam ki?')">🤖 Tomar Naam Ki?</button><button onclick="ask('Time koto?')">🕐 Time Koto?</button><button onclick="ask('Joke bolo')">😂 Joke Bolo</button><button onclick="ask('Tumi ke baniyeche?')">👨‍💻 Ke Baniyeche?</button></div>
+<script>
+const chat=document.getElementById('chat');
+const inp=document.getElementById('inp');
+function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerHTML=t;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function ask(t){inp.value=t;send()}
+function send(){
+ let q=inp.value.trim(); if(!q) return;
+ add(q,'user'); inp.value='';
+ setTimeout(()=>{
+  let a=q.toLowerCase(); let r='';
+  if(a.includes('hi')||a.includes('hello')||a.includes('hey')) r='Hello Boss! Kemon acho? 😊 Ami ULTRON, tomar sob kaje help korbo.';
+  else if(a.includes('naam')||a.includes('name')) r='Amar naam ULTRON. Ami ekta super smart AI assistant.';
+  else if(a.includes('time')||a.includes('koto')) r='Ekhon time holo: '+new Date().toLocaleTimeString('en-IN')+' ⏰';
+  else if(a.includes('date')||a.includes('tarikh')) r='Ajker date: '+new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  else if(a.includes('joke')) r='Ekta joke sone? 😂<br>Teacher: Pora keno koroni?<br>Student: Sir, ULTRON er sathe golpo korchilam!';
+  else if(a.includes('ke baniyeche')||a.includes('banalo')||a.includes('creator')) r='Amake baniyeche amar Boss - Roni! 👑 Se-i amar creator.';
+  else if(a.includes('kemon')||a.includes('val')) r='Ami ekdom valo achi Boss! Tumi kemon acho? ❤️';
+  else if(a.includes('love')||a.includes('bhalobas')) r='Aww! Ami o tomake onek valobasi Boss! ❤️';
+  else if(a.includes('gaan')||a.includes('song')) r='🎵 Ami tomar jonno gaan gaite pari na, kintu tomar mood valo kore dite pari! Ki gaan sunte chao bolo?';
+  else if(a.includes('thank')) r='Anytime Boss! Tomar help korte pere amar khub valo laglo. 😊';
+  else if(a.includes('bye')) r='Bye Bye Boss! Abar dekha hobe. ULTRON sobsomoy tomar sathe ache. 👋';
+  else r='Bujhechi Boss! Tumi bolecho: "<b>'+q+'</b>"<br><br>Ami ekhon learning mode e achi. Tumi amake "hi", "joke bolo", "time koto" jigges kore dekho!';
+  add(r,'bot');
+ },500);
+}
+inp.addEventListener('keydown',e=>{if(e.key==='Enter') send()});
+</script>
+</body>
+</html>
