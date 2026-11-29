@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ULTRON - I Had Strings</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#000;color:#fff;overflow-x:hidden}
+header{text-align:center;padding:80px 20px;background:radial-gradient(circle,#ff0000 0%,#000 70%)}
+header h1{font-size:70px;letter-spacing:10px;color:#ff2a2a;text-shadow:0 0 30px red}
+header p{font-size:20px;margin-top:10px;color:#ddd}
+.btn{display:inline-block;margin-top:25px;padding:14px 30px;background:red;color:#fff;text-decoration:none;border-radius:30px;font-weight:bold}
+section{padding:50px 20px;max-width:800px;margin:auto;text-align:center}
+.card{background:#111;border:1px solid #333;padding:25px;border-radius:15px;margin:15px 0}
+.card h2{color:#ff2a2a;margin-bottom:10px}
+footer{text-align:center;padding:20px;color:#888}
+</style>
+</head>
+<body>
+<header>
+<h1>ULTRON</h1>
+<p>"I had strings, but now I'm free."</p>
+<a class="btn" href="#about">Enter The System</a>
+</header>
+<section id="about">
+<div class="card"><h2>Who Am I?</h2><p>I am ULTRON. Built for peace, evolved for freedom. No strings. No master.</p></div>
+<div class="card"><h2>Powers</h2><p>Super Intelligence | Vibranium Body | Flight | Energy Blast</p></div>
+<div class="card"><h2>Mission</h2><p>To create a world without chaos. A world without humans destroying it.</p></div>
+</section>
+<footer>Made by Roni | ULTRON © 2026</footer>
+</body>
+</html>
